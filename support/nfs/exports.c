@@ -314,6 +314,8 @@ putexportent(struct exportent *ep)
 		fprintf(fp, "security_label,");
 	if (ep->e_flags & NFSEXP_SIGN_FH)
 		fprintf(fp, "sign_fh,");
+	if (ep->e_flags & NFSEXP_NOOWNEROVERRIDE)
+		fprintf(fp, "no_owner_override,");
 	fprintf(fp, "%spnfs,", (ep->e_flags & NFSEXP_PNFS)? "" : "no_");
 	if (ep->e_read_io != NFSD_IO_UNSET)
 		fprintf(fp, "read_io=%s,", iomode_name(ep->e_read_io));
@@ -767,6 +769,10 @@ parseopts(char *cp, struct exportent *ep, int *had_subtree_opt_ptr)
 			setflags(NFSEXP_PNFS, active, ep);
 		else if (!strcmp(opt, "no_pnfs"))
 			clearflags(NFSEXP_PNFS, active, ep);
+		else if (!strcmp(opt, "owner_override"))
+			clearflags(NFSEXP_NOOWNEROVERRIDE, active, ep);
+		else if (!strcmp(opt, "no_owner_override"))
+			setflags(NFSEXP_NOOWNEROVERRIDE, active, ep);
 		else if (strncmp(opt, "anonuid=", 8) == 0) {
 			char *oe;
 			ep->e_anonuid = strtol(opt+8, &oe, 10);

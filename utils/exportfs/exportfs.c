@@ -862,6 +862,8 @@ dump(int verbose, int export_format)
 				c = dumpopt(c, "security_label");
 			if (ep->e_flags & NFSEXP_SIGN_FH)
 				c = dumpopt(c, "sign_fh");
+			if (ep->e_flags & NFSEXP_NOOWNEROVERRIDE)
+				c = dumpopt(c, "no_owner_override");
 			if (ep->e_flags & NFSEXP_NOACL)
 				c = dumpopt(c, "no_acl");
 			if (ep->e_flags & NFSEXP_PNFS)

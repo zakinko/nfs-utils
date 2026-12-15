@@ -361,6 +361,17 @@ restrictions.  Note that for NFSv3 some exported filesystems may exceed the
 maximum filehandle size when the signing hash is added.
 
 .TP
+.IR no_owner_override
+Normally the server lets the owner of a file read and write it, and
+truncate and lock it, even when the file's mode or ACL denies the owner
+that access, so that a program that changes the permissions of a file it
+has open can keep using it.  This option makes the server check the
+owner's access like anyone else's, so that taking access away from the
+owner also stops a client that still has the file open.  The default,
+.IR owner_override ,
+keeps the usual behaviour.
+
+.TP
 .IR insecure_locks
 .TP
 .IR no_auth_nlm
